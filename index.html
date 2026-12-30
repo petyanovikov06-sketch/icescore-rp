@@ -2,31 +2,120 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Figure Skating RP — Score Calculator</title>
+<title>IceScore RP — Калькулятор</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#20283a;--muted:#758098;--line:#e4e8f0;--accent:#5267c9;--accent2:#e9edff;--red:#c34e61;--green:#23836c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{max-width:1050px;margin:auto;padding:26px 16px 50px}.hero{background:linear-gradient(130deg,#26345d,#6478ce);color:white;border-radius:22px;padding:25px 24px;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}.hero h1{font-size:clamp(25px,5vw,38px);margin:7px 0}.hero p{margin:0;opacity:.85}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px #26345d08}.card h2{font-size:18px;margin:0 0 14px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field label,.small-label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.row input,.row select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);font:inherit;min-width:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tab{border:0;border-radius:999px;padding:8px 13px;background:#eef1f8;color:#536078;font-weight:650;cursor:pointer}.tab.active{background:var(--accent);color:#fff}.table-head,.row{display:grid;grid-template-columns:minmax(120px,1.5fr) minmax(72px,.65fr) minmax(85px,.7fr) 32px;gap:8px;align-items:center}.table-head{padding:0 5px 7px;color:var(--muted);font-size:11px;font-weight:700}.row{padding:8px 0;border-top:1px solid var(--line)}.row input,.row select{padding:8px;font-size:13px}.remove{border:0;background:#fff0f2;color:var(--red);border-radius:9px;height:34px;cursor:pointer;font-size:17px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}.btn.secondary{background:var(--accent2);color:var(--accent)}.scorebox{background:#f7f8fc;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}.scoreline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:#59647a}.scoreline strong{color:var(--ink);font-variant-numeric:tabular-nums}.total{border-top:1px solid var(--line);margin-top:8px;padding-top:13px;display:flex;justify-content:space-between;align-items:end}.total strong{font-size:34px;color:var(--accent);font-variant-numeric:tabular-nums}.muted{color:var(--muted);font-size:12px}.pcs-grid{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center}.pcs-grid label{font-size:13px}.pcs-grid input{width:100%;padding:8px;border:1px solid var(--line);border-radius:9px}.hidden{display:none}.note{font-size:12px;color:var(--muted);margin-top:10px}.pill{display:inline-block;background:#ffffff24;border-radius:30px;padding:4px 9px;font-size:11px;margin-top:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:14px 10px 35px}.card{padding:14px}.table-head,.row{grid-template-columns:minmax(95px,1.25fr) minmax(62px,.65fr) minmax(70px,.7fr) 30px;gap:5px}.row input,.row select{font-size:12px;padding:7px}}
+:root{--bg:#f6f5fb;--card:#fff;--ink:#202239;--muted:#77798e;--line:#e8e5f0;--accent:#7250d8;--soft:#f0ebff;--red:#c64d68;--green:#21866b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px 15px 48px}.hero{background:linear-gradient(125deg,#26213e,#7958dc);color:#fff;border-radius:22px;padding:24px;margin-bottom:17px}
+.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.8}.hero h1{font-size:clamp(25px,5vw,36px);margin:7px 0}.hero p{margin:0;opacity:.9}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px #25204408}.card h2{font-size:19px;margin:0 0 14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field label,.small-label{font-size:12px;color:var(--muted);font-weight:700}
+input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.tab{border:0;border-radius:999px;padding:8px 13px;background:#f0eef6;color:#625d75;font-weight:700;cursor:pointer}.tab.active{background:var(--accent);color:#fff}
+.add-panel{display:grid;grid-template-columns:1.4fr .8fr auto;gap:8px;align-items:end;background:#faf9fe;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.btn{border:0;border-radius:11px;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer;background:var(--accent);color:#fff}.btn.secondary{background:var(--soft);color:var(--accent)}
+.table-head,.row{display:grid;grid-template-columns:minmax(125px,1.5fr) minmax(72px,.65fr) minmax(88px,.7fr) minmax(65px,.65fr) 32px;gap:8px;align-items:center}
+.table-head{padding:0 5px 7px;color:var(--muted);font-size:11px;font-weight:750}.row{padding:8px 0;border-top:1px solid var(--line)}.row input,.row select{padding:8px;font-size:13px}.row .value{font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+.remove{border:0;background:#fff0f3;color:var(--red);border-radius:9px;height:34px;cursor:pointer;font-size:17px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.note{font-size:12px;color:var(--muted);margin-top:10px}.scorebox{background:#faf9fe;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.scoreline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:#62657b}.scoreline strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:13px;display:flex;justify-content:space-between;align-items:end}.total strong{font-size:34px;color:var(--accent);font-variant-numeric:tabular-nums}
+.pcs-grid{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center}.pcs-grid label{font-size:13px}.pcs-grid input{width:100%;padding:8px}
+.badge{display:inline-block;background:#ffffff25;border-radius:30px;padding:4px 9px;font-size:11px;margin-top:12px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.wrap{padding:13px 10px 32px}.card{padding:14px}.add-panel{grid-template-columns:1fr 1fr}.add-panel .btn{grid-column:1/-1}.table-head,.row{grid-template-columns:minmax(90px,1.2fr) 62px 68px 55px 27px;gap:5px}.row input,.row select{font-size:12px;padding:7px}.table-head{font-size:10px}}
+@media print{body{background:#fff}.hero{background:#fff;color:#111;padding:0}.card{box-shadow:none;break-inside:avoid}.actions,.tabs,.add-panel,.remove{display:none!important}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="hero"><div class="eyebrow">Figure skating · roleplay tool</div><h1>Score Calculator</h1><p>Калькулятор баллов для соревнований в ролевой по фигурному катанию</p><span class="pill">TES · PCS · DEDUCTIONS</span></header>
+<body><main class="wrap"> <header class="hero"><div class="eyebrow">Figure skating · roleplay tool</div><h1>IceScore RP</h1><p>Калькулятор баллов для соревнований по фигурному катанию</p><span class="badge">База элементов ISU · сезон 2026/27</span></header>
 <div class="grid"><section class="card">
-<div class="two"><div class="field"><label for="skater">Фигурист / фигуристка</label><input id="skater" placeholder="Имя участника"></div><div class="field"><label for="segment">Программа</label><select id="segment"><option>Короткая программа</option><option>Произвольная программа</option><option>Произвольный танец</option><option>Другая</option></select></div></div>
-<h2>Элементы программы</h2><div class="tabs"><button class="tab active" data-kind="all">Все</button><button class="tab" data-kind="Прыжок">Прыжки</button><button class="tab" data-kind="Вращение">Вращения</button><button class="tab" data-kind="Дорожка">Дорожки</button><button class="tab" data-kind="Другое">Другое</button></div>
-<div class="table-head"><span>Элемент</span><span>База</span><span>GOE</span><span></span></div><div id="elements"></div><div class="actions"><button class="btn" id="add">＋ Добавить элемент</button><button class="btn secondary" id="clear">Очистить</button></div>
-<p class="note">Укажи базовую стоимость элемента и GOE вручную. GOE вводится числом от −5 до +5; его балльное значение можно настроить под правила вашей ролевой.</p>
-</section><aside>
-<section class="card"><h2>Компоненты программы (PCS)</h2><div class="field"><label for="factor">Коэффициент PCS</label><input id="factor" type="number" min="0" step="0.01" value="2"></div><div id="pcs" class="pcs-grid"></div><p class="note">Оценки компонентов вводятся по вашей шкале. Коэффициент можно изменить.</p></section>
+<div class="two">
+ <div class="field"><label for="skater">Фигурист / фигуристка</label><input id="skater" placeholder="Имя участника"></div>
+ <div class="field"><label for="segment">Программа</label><select id="segment"><option>Короткая программа</option><option>Произвольная программа</option><option>Произвольный танец</option><option>Другая</option></select></div>
+</div>
+<h2>Элементы программы</h2>
+<div class="tabs">
+ <button class="tab active" data-kind="all">Все</button><button class="tab" data-kind="Прыжки">Прыжки</button><button class="tab" data-kind="Вращения">Вращения</button><button class="tab" data-kind="Дорожки">Дорожки</button><button class="tab" data-kind="Другое">Другое</button>
+</div>
+<div class="add-panel">
+ <div class="field" style="margin:0"><label for="catalog">Выбрать элемент из каталога</label><select id="catalog"></select></div>
+ <div class="field" style="margin:0"><label for="addGoe">GOE</label><select id="addGoe"></select></div>
+ <button class="btn" id="add">＋ Добавить</button>
+</div>
+<div class="table-head"><span>Элемент</span><span>База</span><span>GOE</span><span>Итого</span><span></span></div>
+<div id="elements"></div>
+<div class="actions"><button class="btn secondary" id="custom">＋ Свой элемент</button><button class="btn secondary" id="clear">Очистить программу</button></div>
+<p class="note">Базовая стоимость выбирается автоматически из каталога. Для комбинаций прыжков стоимость суммируется. Свои элементы можно добавить вручную. GOE рассчитывается по шагу 10% от базы с округлением до сотых.</p>
+</section>
+<aside>
+<section class="card"><h2>Компоненты программы (PCS)</h2><div class="field"><label for="factor">Коэффициент PCS</label><input id="factor" type="number" min="0" step="0.01" value="2"></div><div id="pcs" class="pcs-grid"></div><p class="note">Шкала PCS и коэффициент зависят от дисциплины и формата соревнования; при необходимости настройте коэффициент под правила ролевой.</p></section>
 <section class="card" style="margin-top:16px"><h2>Штрафы</h2><div class="field"><label for="deductions">Сумма штрафов</label><input id="deductions" type="number" min="0" step="0.5" value="0"></div><div class="field"><label for="comment">Примечание к прокату</label><input id="comment" placeholder="Например: падение, нарушение времени…"></div></section>
-<section class="card" style="margin-top:16px"><h2>Итоговый результат</h2><div class="scorebox"><div class="scoreline"><span>TES — техника</span><strong id="tes">0.00</strong></div><div class="scoreline"><span>PCS — компоненты</span><strong id="pcstotal">0.00</strong></div><div class="scoreline"><span>Штрафы</span><strong id="ded">−0.00</strong></div><div class="total"><div><div class="muted">TOTAL SCORE</div><div class="muted" id="summary">Ожидает ввода</div></div><strong id="total">0.00</strong></div></div><div class="actions"><button class="btn" id="print">Печать результата</button><button class="btn secondary" id="copy">Копировать итог</button></div><div id="status" class="note" aria-live="polite"></div></section>
-</aside></div></main>
+<section class="card" style="margin-top:16px"><h2>Итоговый результат</h2><div class="scorebox">
+<div class="scoreline"><span>TES — техника</span><strong id="tes">0.00</strong></div><div class="scoreline"><span>PCS — компоненты</span><strong id="pcstotal">0.00</strong></div><div class="scoreline"><span>Штрафы</span><strong id="ded">−0.00</strong></div>
+<div class="total"><div><div class="note">TOTAL SCORE</div><div class="note" id="summary">Ожидает ввода</div></div><strong id="total">0.00</strong></div></div>
+<div class="actions"><button class="btn" id="print">Печать результата</button><button class="btn secondary" id="copy">Копировать итог</button></div><div id="status" class="note" aria-live="polite"></div></section>
+</aside></div>
+<p class="note">Источник базовых стоимостей: ISU Communication No. 2786, Scale of Values 2026/27, действующая с 1 июля 2026 года. Каталог предназначен для одиночного катания; парные элементы и танцевальные поддержки не включены.</p>
+</main>
 <script>
-const defaults=[['3A','Прыжок',8.00],['3Lz+3T','Прыжок',10.10],['3F','Прыжок',5.30],['CCoSp4','Вращение',3.50],['StSq4','Дорожка',3.90]];
-let items=defaults.map(([name,kind,base])=>({name,kind,base,goe:0}));let filter='all';
-const el=document.getElementById('elements');
+/* Official 2026/27 base values for common singles elements.
+   Jump, spin and step values follow ISU Communication 2786. */
+const catalog = [
+ {kind:'Прыжки',items:[
+ ['1A',1.10],['2A',3.30],['3A',8.00],['4A',12.50],
+ ...[['T',[.40,1.30,4.20,9.50]],['S',[.40,1.30,4.30,9.70]],['Lo',[.50,1.70,4.90,10.50]],['F',[.50,1.80,5.30,11.00]],['Lz',[.60,2.10,5.90,11.50]]].flatMap(([s,v])=>v.map((n,i)=>[(i+1)+s,n])),...['T','S','Lo','F','Lz'].map(s=>['5'+s,14.00]),
+ ['Eu',0.00]
+ ]},
+ {kind:'Вращения',items:[
+ ['USpB',1.20],['USp1',1.40],['USp2',1.80],['USp3',2.30],['USp4',2.90],
+ ['LSpB',1.40],['LSp1',1.80],['LSp2',2.30],['LSp3',2.90],['LSp4',3.20],
+ ['CSpB',1.30],['CSp1',1.70],['CSp2',2.20],['CSp3',2.80],['CSp4',3.10],
+ ['SSpB',1.30],['SSp1',1.60],['SSp2',1.90],['SSp3',2.50],['SSp4',3.00],
+ ['FUSpB',1.80],['FUSp1',2.00],['FUSp2',2.40],['FUSp3',2.90],['FUSp4',3.50],
+ ['FLSpB',2.00],['FLSp1',2.40],['FLSp2',2.90],['FLSp3',3.50],['FLSp4',3.80],
+ ['FCSpB',1.90],['FCSp1',2.30],['FCSp2',2.80],['FCSp3',3.40],['FCSp4',3.80],
+ ['CCoSpB',2.00],['CCoSp1',2.40],['CCoSp2',3.00],['CCoSp3',3.60],['CCoSp4',4.20],
+ ['FCCoSpB',2.00],['FCCoSp1',2.40],['FCCoSp2',3.00],['FCCoSp3',3.60],['FCCoSp4',4.20]
+ ]},
+ {kind:'Дорожки',items:[['StSqB',1.60],['StSq1',1.90],['StSq2',2.70],['StSq3',3.50],['StSq4',4.10]]},
+ {kind:'Другое',items:[['ChSq1',3.50],['ChSp1',3.50],['Choreo',0.00]]}
+];
+const lookup=new Map(catalog.flatMap(g=>g.items.map(([n,b])=>[n,b])));
+let items=[],filter='all';
+const el=document.getElementById('elements'), picker=document.getElementById('catalog');
 const pcsNames=['Мастерство катания','Представление','Композиция','Интерпретация музыки'];
-const pcs=document.getElementById('pcs');pcsNames.forEach((n,i)=>{const l=document.createElement('label');l.textContent=n;const inp=document.createElement('input');inp.type='number';inp.min='0';inp.max='10';inp.step='.25';inp.value='0';inp.dataset.pcs=i;inp.addEventListener('input',calc);pcs.append(l,inp)});
-function render(){el.innerHTML='';items.forEach((it,i)=>{if(filter!=='all'&&it.kind!==filter)return;const r=document.createElement('div');r.className='row';r.innerHTML=`<input aria-label="Название элемента" value="${esc(it.name)}" data-i="${i}" data-k="name"><input aria-label="Базовая стоимость" type="number" min="0" step="0.01" value="${it.base}" data-i="${i}" data-k="base"><select aria-label="GOE" data-i="${i}" data-k="goe">${Array.from({length:11},(_,x)=>x-5).map(v=>`<option value="${v}" ${Number(it.goe)===v?'selected':''}>${v>0?'+':''}${v}</option>`).join('')}</select><button class="remove" data-remove="${i}" aria-label="Удалить">×</button>`;el.append(r)});el.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('input',e=>{const i=+e.target.dataset.i,k=e.target.dataset.k;items[i][k]=k==='name'?e.target.value:Number(e.target.value);calc()}));el.querySelectorAll('[data-remove]').forEach(x=>x.onclick=()=>{items.splice(+x.dataset.remove,1);render();calc()});calc()}
+const pcs=document.getElementById('pcs');
+pcsNames.forEach((n,i)=>{const l=document.createElement('label');l.textContent=n;const inp=document.createElement('input');inp.type='number';inp.min='0';inp.max='10';inp.step='.25';inp.value='0';inp.dataset.pcs=i;inp.addEventListener('input',calc);pcs.append(l,inp)});
+const goePicker=document.getElementById('addGoe');
+for(let v=-5;v<=5;v++){const o=document.createElement('option');o.value=v;o.textContent=(v>0?'+':'')+v;goePicker.append(o)}
+function fillPicker(){picker.innerHTML='';catalog.filter(g=>filter==='all'||g.kind===filter).forEach(g=>{const og=document.createElement('optgroup');og.label=g.kind;g.items.forEach(([n,b])=>{const o=document.createElement('option');o.value=n;o.textContent=n+' · '+b.toFixed(2);og.append(o)});picker.append(og)})}
+function baseFor(name){
+ if(lookup.has(name))return lookup.get(name);
+ // ISU combination base = sum of jump base values; Euler has no value.
+ const parts=name.split('+').map(s=>s.trim()).filter(Boolean);
+ if(parts.length>1 && parts.every(p=>lookup.has(p)))return parts.reduce((s,p)=>s+lookup.get(p),0);
+ return 0;
+}
+function round2(n){return Math.round((n+Number.EPSILON)*100)/100}
+function render(){el.innerHTML='';items.forEach((it,i)=>{if(filter!=='all'&&it.kind!==filter)return;
+ const r=document.createElement('div');r.className='row';
+ r.innerHTML=`<input aria-label="Элемент" value="${esc(it.name)}" data-i="${i}" data-k="name"><span class="value">${Number(it.base).toFixed(2)}</span><select aria-label="GOE" data-i="${i}" data-k="goe">${Array.from({length:11},(_,x)=>x-5).map(v=>`<option value="${v}" ${Number(it.goe)===v?'selected':''}>${v>0?'+':''}${v}</option>`).join('')}</select><span class="value">${(Number(it.base)+Number(it.goe)*round2(Number(it.base)*.1)).toFixed(2)}</span><button class="remove" data-remove="${i}" aria-label="Удалить">×</button>`;
+ el.append(r)});
+ el.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('change',e=>{const i=+e.target.dataset.i,k=e.target.dataset.k;if(k==='name'){items[i].name=e.target.value;items[i].base=baseFor(e.target.value)}else items[i][k]=Number(e.target.value);render()}));
+ el.querySelectorAll('[data-remove]').forEach(x=>x.onclick=()=>{items.splice(+x.dataset.remove,1);render()});calc()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function calc(){let tes=items.reduce((s,x)=>s+Number(x.base||0)+Number(x.goe||0)*0.1,0);let p=[...pcs.querySelectorAll('input')].reduce((s,x)=>s+Number(x.value||0),0)*Number(document.getElementById('factor').value||0);let d=Math.max(0,Number(document.getElementById('deductions').value||0));let total=tes+p-d;document.getElementById('tes').textContent=tes.toFixed(2);document.getElementById('pcstotal').textContent=p.toFixed(2);document.getElementById('ded').textContent='−'+d.toFixed(2);document.getElementById('total').textContent=total.toFixed(2);document.getElementById('summary').textContent=(document.getElementById('skater').value||'Участник')+' · '+document.getElementById('segment').value}
-document.getElementById('add').onclick=()=>{items.push({name:'Новый элемент',kind:'Прыжок',base:0,goe:0});render()};document.getElementById('clear').onclick=()=>{items=[];render()};document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');filter=b.dataset.kind;render()});['factor','deductions','skater','segment'].forEach(id=>document.getElementById(id).addEventListener('input',calc));document.getElementById('print').onclick=()=>window.print();document.getElementById('copy').onclick=async()=>{let t=`${document.getElementById('skater').value||'Участник'} — ${document.getElementById('segment').value}\nTES: ${document.getElementById('tes').textContent}\nPCS: ${document.getElementById('pcstotal').textContent}\nШтрафы: ${document.getElementById('ded').textContent}\nИТОГО: ${document.getElementById('total').textContent}`;try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Результат скопирован.'}catch(e){document.getElementById('status').textContent=t}};render();
+function calc(){
+ let tes=items.reduce((s,x)=>s+Number(x.base||0)+Number(x.goe||0)*round2(Number(x.base||0)*.1),0);
+ let p=[...pcs.querySelectorAll('input')].reduce((s,x)=>s+Number(x.value||0),0)*Number(document.getElementById('factor').value||0);
+ let d=Math.max(0,Number(document.getElementById('deductions').value||0)),total=tes+p-d;document.getElementById('tes').textContent=tes.toFixed(2);document.getElementById('pcstotal').textContent=p.toFixed(2);document.getElementById('ded').textContent='−'+d.toFixed(2);document.getElementById('total').textContent=total.toFixed(2);
+ document.getElementById('summary').textContent=(document.getElementById('skater').value||'Участник')+' · '+document.getElementById('segment').value;
+}
+document.getElementById('add').onclick=()=>{const name=picker.value;if(!name)return;const kind=catalog.find(g=>g.items.some(x=>x[0]===name))?.kind||'Другое';items.push({name,kind,base:baseFor(name),goe:Number(goePicker.value)});render()};
+document.getElementById('custom').onclick=()=>{items.push({name:'Свой элемент',kind:'Другое',base:0,goe:0});render()};
+document.getElementById('clear').onclick=()=>{items=[];render()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');filter=b.dataset.kind;fillPicker();render()});
+['factor','deductions','skater','segment'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('copy').onclick=async()=>{let t=`${document.getElementById('skater').value||'Участник'} — ${document.getElementById('segment').value}\n`+items.map((x,i)=>`${i+1}. ${x.name}: база ${Number(x.base).toFixed(2)}, GOE ${x.goe>0?'+':''}${x.goe}`).join('\n')+`\nTES: ${document.getElementById('tes').textContent}\nPCS: ${document.getElementById('pcstotal').textContent}\nШтрафы: ${document.getElementById('ded').textContent}\nИТОГО: ${document.getElementById('total').textContent}`;try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Результат скопирован.'}catch(e){document.getElementById('status').textContent=t}};
+fillPicker();render();
 </script></body></html>
